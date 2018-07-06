@@ -1,1 +1,0 @@
-These have been moved to [the Rust guidelines](http://aturon.github.io/)

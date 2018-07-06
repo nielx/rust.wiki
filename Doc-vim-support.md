@@ -1,1 +1,0 @@
-Vim plugin has moved to its own repository. See [rust-lang/rust.vim](https://github.com/rust-lang/rust.vim) for instruction on how to install.
