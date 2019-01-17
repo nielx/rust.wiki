@@ -11,14 +11,87 @@ The best (and maybe only) way to compile Rust for Haiku is to cross-compile. Thi
 
 Start in a work dir, which we will call WORKDIR here (for me it is /mnt/d/Haiku/)
 
-`
+```bash
 git clone https://git.haiku-os.org/haiku
 cd haiku
 git checkout r1beta1
 cd ..
 git clone https://git.haiku-os.org/buildtools
-cd .. #back in the work dir`
+cd .. #back in the work dir```
 
-### Build the cross-compiler for x86
-`mkdir build-r1beta1-x86 && cd build-r1beta1-x86
-`
+### Build the cross-compiler and haiku for x86
+```bash
+mkdir build-r1beta1-x86 && cd build-r1beta1-x86
+../haiku/configure --build-cross-tools x86_gcc2 ../buildtools --build-cross-tools x86
+ jam -q haiku.hpkg haiku_devel.hpkg '<build>package' haiku_x86.hpkg haiku_devel_x86.hpkg
+cd .. #back in the work dir```
+
+### Build the cross-compiler and haiku for x86_64
+```bash
+mkdir build-r1beta1-x86-64 && cd build-r1beta1-x86-64
+../haiku/configure --build-cross-tools x86_64 ../buildtools
+ jam -q haiku.hpkg haiku_devel.hpkg '<build>package'
+cd .. #back in the work dir```
+
+### Extract the package tool and install it locally
+We also extract the package tool and place it in the $HOME/bin directory (so it can be found in path) including libraries that depend on it. On my system the search path does not include the place of the executable, so I do need to explicitly call LD_LIBARY_PATH when running package below.
+
+```bash
+cp build-r1beta1-x86/objects/linux/x86_64/release/tools/package/package ~/bin/
+cp build-r1beta1-x86/objects/linux/lib/* ~/bin
+```
+### Set up the x86 sysroot
+The compiler finds the Haiku files in the sysroot. The sysroot is hardcoded to be the sysroot directory in the place where the compiled cross-tools can be found. I chose to put the packages in a different location, and link these into the sysroot. This is a stylistic choice: the packages could be unpacked directly under build-r1beta1-x86/cross-tools-x86/sysroot/boot.
+
+We also create links to the gcc x86 (not x86_gcc2!) toolset in ~/bin
+
+```bash
+# create dirs
+mkdir build-r1beta1-x86/cross-tools-x86/sysroot
+mkdir build-r1beta1-x86/cross-tools-x86/sysroot/boot
+mkdir system-r1beta1-x86
+ln -s system-r1beta1-x86 build-r1beta1-x86/cross-tools-x86/sysroot/boot/system
+
+# create links to the compiler
+find build-r1beta1-x86/cross-tools-x86/bin/ -type f -exec ln -s {} ~/bin/ \;
+
+# extract packages
+LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86/ build-r1beta1-x86/objects/haiku/x86_gcc2/packaging/packages/haiku.hpkg
+LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86/ build-r1beta1-x86/objects/haiku/x86_gcc2/packaging/packages/haiku_devel.hpkg
+LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86/ build-r1beta1-x86/objects/haiku/x86_gcc2/packaging/packages/haiku_x86.hpkg
+LD_LIBRARY_PATH=~/bin find build-r1beta1-x86/download/ -name "*.hpkg" -exec package
+extract -C system-r1beta1-x86/ {} \;
+
+# Fix libgcc_s so we can link to it
+cd system-r1beta1-x86/develop/lib/x86
+ln -s ../../../lib/x86/libgcc_s.so libgcc_s.so
+
+# return to the start dir
+cd ../../../..
+```
+
+### Set up the x86_64 sysroot
+Like the previous sysroot
+
+```bash
+# create dirs
+mkdir build-r1beta1-x86_64/cross-tools-x86_64/sysroot
+mkdir build-r1beta1-x86_64/cross-tools-x86_64/sysroot/boot
+mkdir system-r1beta1-x86_64
+ln -s system-r1beta1-x86_64 build-r1beta1-x86_64/cross-tools-x86_64/sysroot/boot/system
+
+# create links to the compiler
+find build-r1beta1-x86_64/cross-tools-x86_64/bin/ -type f -exec ln -s {} ~/bin/ \;
+
+# extract packages
+LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86_64/ build-r1beta1-x86_64/objects/haiku/x86_64/packaging/packages/haiku.hpkg
+LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86_64/ build-r1beta1-x86_64/objects/haiku/x86_64/packaging/packages/haiku_devel.hpkg
+LD_LIBRARY_PATH=~/bin find build-r1beta1-x86_64/download/ -name "*.hpkg" -exec package extract -C system-r1beta1-x86_64/ {} \;
+
+# Fix libgcc_s so we can link to it
+cd system-r1beta1-x86_64/develop/lib/
+ln -s ../../lib/libgcc_s.so libgcc_s.so
+
+# return to the start dir
+cd ../../..
+```
