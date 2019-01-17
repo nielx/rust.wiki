@@ -53,7 +53,7 @@ mkdir system-r1beta1-x86
 ln -s system-r1beta1-x86 build-r1beta1-x86/cross-tools-x86/sysroot/boot/system
 
 # create links to the compiler
-find build-r1beta1-x86/cross-tools-x86/bin/ -type f -exec ln -s {} ~/bin/ \;
+find `pwd`/build-r1beta1-x86/cross-tools-x86/bin/ -type f -exec ln -s {} ~/bin/ \;
 
 # extract packages
 LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86/ build-r1beta1-x86/objects/haiku/x86_gcc2/packaging/packages/haiku.hpkg
@@ -81,7 +81,7 @@ mkdir system-r1beta1-x86_64
 ln -s system-r1beta1-x86_64 build-r1beta1-x86_64/cross-tools-x86_64/sysroot/boot/system
 
 # create links to the compiler
-find build-r1beta1-x86_64/cross-tools-x86_64/bin/ -type f -exec ln -s {} ~/bin/ \;
+find `pwd`/build-r1beta1-x86_64/cross-tools-x86_64/bin/ -type f -exec ln -s {} ~/bin/ \;
 
 # extract packages
 LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86_64/ build-r1beta1-x86_64/objects/haiku/x86_64/packaging/packages/haiku.hpkg
