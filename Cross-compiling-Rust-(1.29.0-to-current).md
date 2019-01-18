@@ -55,6 +55,10 @@ ln -s `pwd`/system-r1beta1-x86 build-r1beta1-x86/cross-tools-x86/sysroot/boot/sy
 # create links to the compiler
 find `pwd`/build-r1beta1-x86/cross-tools-x86/bin/ -type f -exec ln -s {} ~/bin/ \;
 
+# get additional required packages
+wget https://eu.hpkg.haiku-os.org/haikuports/r1beta1/x86_gcc2/current/packages/openssl_x86-1.0.2q-1-x86_gcc2.hpkg -P system-r1beta1-x86/download
+wget https://eu.hpkg.haiku-os.org/haikuports/r1beta1/x86_gcc2/current/packages/openssl_x86_devel-1.0.2q-1-x86_gcc2.hpkg -P system-r1beta1-x86/download
+
 # extract packages
 LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86/ build-r1beta1-x86/objects/haiku/x86_gcc2/packaging/packages/haiku.hpkg
 LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86/ build-r1beta1-x86/objects/haiku/x86_gcc2/packaging/packages/haiku_devel.hpkg
@@ -88,6 +92,10 @@ ln -s `pwd`/system-r1beta1-x86_64 build-r1beta1-x86_64/cross-tools-x86_64/sysroo
 
 # create links to the compiler
 find `pwd`/build-r1beta1-x86_64/cross-tools-x86_64/bin/ -type f -exec ln -s {} ~/bin/ \;
+
+# get additional required packages
+wget https://eu.hpkg.haiku-os.org/haikuports/r1beta1/x86_64/current/packages/openssl-1.0.2q-1-x86_64.hpkg -P build-r1beta1-x86_64/download/
+wget https://eu.hpkg.haiku-os.org/haikuports/r1beta1/x86_64/current/packages/openssl_devel-1.0.2q-1-x86_64.hpkg -P build-r1beta1-x86_64/download/
 
 # extract packages
 LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86_64/ build-r1beta1-x86_64/objects/haiku/x86_64/packaging/packages/haiku.hpkg
