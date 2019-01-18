@@ -112,3 +112,10 @@ rm libnetwork.so && ln -s ../../libnetwork.so libnetwork.so
 # return to the start dir
 cd ../../..
 ```
+
+## Preparing special dependencies
+There are various dependencies that need a special treatment when it comes to making them available for the Rust build. They are outlined below.
+
+
+
+
