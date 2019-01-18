@@ -50,7 +50,7 @@ We also create links to the gcc x86 (not x86_gcc2!) toolset in ~/bin
 mkdir build-r1beta1-x86/cross-tools-x86/sysroot
 mkdir build-r1beta1-x86/cross-tools-x86/sysroot/boot
 mkdir system-r1beta1-x86
-ln -s system-r1beta1-x86 build-r1beta1-x86/cross-tools-x86/sysroot/boot/system
+ln -s `pwd`/system-r1beta1-x86 build-r1beta1-x86/cross-tools-x86/sysroot/boot/system
 
 # create links to the compiler
 find `pwd`/build-r1beta1-x86/cross-tools-x86/bin/ -type f -exec ln -s {} ~/bin/ \;
@@ -62,9 +62,15 @@ LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86/ build-r1beta1-x86/o
 LD_LIBRARY_PATH=~/bin find build-r1beta1-x86/download/ -name "*.hpkg" -exec package
 extract -C system-r1beta1-x86/ {} \;
 
-# Fix libgcc_s so we can link to it
+# Fix libgcc_s and other libraries so we can link to it
 cd system-r1beta1-x86/develop/lib/x86
 ln -s ../../../lib/x86/libgcc_s.so libgcc_s.so
+ln -s ../../../lib/x86/libgcc_s.so.1 libgcc_s.so.1
+ln -s ../../../lib/x86/libroot.so libroot.so
+ln -s ../crti.o crti.o
+ln -s ../crtn.o crtn.o
+ln -s ../init_term_dyn.o init_term_dyn.o
+ln -s ../start_dyn.o start_dyn.o
 
 # return to the start dir
 cd ../../../..
@@ -78,7 +84,7 @@ Like the previous sysroot
 mkdir build-r1beta1-x86_64/cross-tools-x86_64/sysroot
 mkdir build-r1beta1-x86_64/cross-tools-x86_64/sysroot/boot
 mkdir system-r1beta1-x86_64
-ln -s system-r1beta1-x86_64 build-r1beta1-x86_64/cross-tools-x86_64/sysroot/boot/system
+ln -s `pwd`/system-r1beta1-x86_64 build-r1beta1-x86_64/cross-tools-x86_64/sysroot/boot/system
 
 # create links to the compiler
 find `pwd`/build-r1beta1-x86_64/cross-tools-x86_64/bin/ -type f -exec ln -s {} ~/bin/ \;
@@ -91,6 +97,9 @@ LD_LIBRARY_PATH=~/bin find build-r1beta1-x86_64/download/ -name "*.hpkg" -exec p
 # Fix libgcc_s so we can link to it
 cd system-r1beta1-x86_64/develop/lib/
 ln -s ../../lib/libgcc_s.so libgcc_s.so
+rm libroot.so && ln -s ../../libroot.so libroot.so
+rm libbsd.so && ln -s ../../libbsd.so libbsd.so
+rm libnetwork.so && ln -s ../../libnetwork.so libnetwork.so
 
 # return to the start dir
 cd ../../..
