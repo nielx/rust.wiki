@@ -17,6 +17,10 @@ cd haiku
 git checkout r1beta1
 cd ..
 git clone https://git.haiku-os.org/buildtools
+git checkout btrev43136 # I use this revision
+git revert -m 1 35041506a03bcbe38eafdd7cbffba4111c838fdc # revert to binutils 2.16.1. The newer version crashes when linking rust and llvm
+
+
 cd .. #back in the work dir```
 
 ### Build the cross-compiler and haiku for x86
@@ -113,8 +117,9 @@ rm libnetwork.so && ln -s ../../libnetwork.so libnetwork.so
 cd ../../..
 ```
 
-## Preparing special dependencies
-There are various dependencies that need a special treatment when it comes to making them available for the Rust build. They are outlined below.
+## Getting the Rust source
+
+
 
 
 
