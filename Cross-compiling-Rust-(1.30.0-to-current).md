@@ -119,7 +119,39 @@ cd ../../..
 
 ## Getting the Rust source
 
+## Configuration
+Place the following configuration as `config.toml` in the root of the Rust source.
+```toml
+[llvm]
+targets = "X86"
 
+[build]
+host = ["i686-unknown-haiku", "x86_64-unknown-haiku"]
+target = ["i686-unknown-haiku", "x86_64-unknown-haiku"]
+extended = true
+verbose = 2
+
+[install]
+prefix = "/boot/system"
+
+[rust]
+use-jemalloc = false
+channel = "stable"
+rpath = false
+deny-warnings = false
+
+[target.i686-unknown-haiku]
+cc = "i586-pc-haiku-gcc"
+cxx = "i586-pc-haiku-g++"
+ar = "i586-pc-haiku-ar"
+linker = "i586-pc-haiku-gcc"
+
+[target.x86_64-unknown-haiku]
+cc = "x86_64-unknown-haiku-gcc"
+cxx = "x86_64-unknown-haiku-g++"
+ar = "x86_64-unknown-haiku-ar"
+linker = "x86_64-unknown-haiku-gcc"
+```
 
 
 
