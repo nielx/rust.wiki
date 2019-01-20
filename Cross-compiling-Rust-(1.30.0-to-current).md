@@ -117,6 +117,35 @@ rm libnetwork.so && ln -s ../../libnetwork.so libnetwork.so
 cd ../../..
 ```
 
+## Preparing special dependencies
+There might be some Rust dependencies that need to be patched before they can be used. To patch them, we make a local checkout of the source of the package, and then alter the source, and then add it to ~/.cargo/config under the paths directive, so that Cargo will pick up our customized package.
+
+That `~/.cargo/config` will have at least the following line:
+```toml
+paths = ["/mnt/d/Rust/libz-sys"]
+```
+### Libz-sys
+There is an issue with linking libz-sys into the cargo binary during the build process. The linker complains about a hidden symbol that is referenced by a DSO (dynamic shared object). I don't know what the issue is, or why this is specifically an issue for Haiku. We solve it by having the build script of libz-sys expose all symbols.
+
+To get the source, do the following:
+```bash
+cd /mnt/d/Rust   # or wherever you want to keep your customized packages
+git clone https://github.com/alexcrichton/libz-sys
+cd libz-sys
+git checkout 1.0.22
+git submodule init && git submodule update
+```
+
+Then open the `build.rs` file and comment out line 103 so that it reads:
+```rust
+    if !target.contains("windows") {
+        cfg.define("STDC", None);
+        cfg.define("_LARGEFILE64_SOURCE", None);
+        cfg.define("_POSIX_SOURCE", None);
+ //       cfg.flag("-fvisibility=hidden");
+    }
+```
+
 ## Getting the Rust source
 
 ## Configuration
