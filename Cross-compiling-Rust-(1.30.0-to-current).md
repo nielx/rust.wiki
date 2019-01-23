@@ -27,7 +27,7 @@ cd .. #back in the work dir```
 ```bash
 mkdir build-r1beta1-x86 && cd build-r1beta1-x86
 ../haiku/configure --build-cross-tools x86_gcc2 ../buildtools --build-cross-tools x86
- jam -q haiku.hpkg haiku_devel.hpkg '<build>package' haiku_x86.hpkg haiku_devel_x86.hpkg
+ jam -q haiku.hpkg haiku_devel.hpkg '<build>package' haiku_x86.hpkg haiku_x86_devel.hpkg
 cd .. #back in the work dir```
 
 ### Build the cross-compiler and haiku for x86_64
@@ -74,11 +74,10 @@ extract -C system-r1beta1-x86/ {} \;
 cd system-r1beta1-x86/develop/lib/x86
 ln -s ../../../lib/x86/libgcc_s.so libgcc_s.so
 ln -s ../../../lib/x86/libgcc_s.so.1 libgcc_s.so.1
-ln -s ../../../lib/x86/libroot.so libroot.so
-ln -s ../crti.o crti.o
-ln -s ../crtn.o crtn.o
-ln -s ../init_term_dyn.o init_term_dyn.o
-ln -s ../start_dyn.o start_dyn.o
+rm libroot.so && ln -s ../../../lib/x86/libroot.so  libroot.so
+rm libbsd.so && ln -s ../../../lib/x86/libbsd.so libbsd.so
+rm libnetwork.so && ln -s ../../../lib/x86/libnetwork.so libnetwork.so
+
 
 # return to the start dir
 cd ../../../..
