@@ -152,11 +152,11 @@ Get the modified Rust repository from github.
 ```bash
 git clone https://github.com/nielx/rust rust-haiku
 cd rust-haiku
-git checkout 1.30.0 # see other options below
+git checkout rust-haiku-1.30.0 # see other options below
 ```
 
 Available tags and branches for this configuration:
-* `1.30.0`
+* `rust-haiku-1.30.0`
 
 ## Configuration
 Place the following configuration as `config.toml` in the root of the Rust source.
