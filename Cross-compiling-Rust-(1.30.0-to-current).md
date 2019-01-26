@@ -192,6 +192,10 @@ ar = "x86_64-unknown-haiku-ar"
 linker = "x86_64-unknown-haiku-gcc"
 ```
 
+## Building Rust
 
+After all the preparations it is time to build rust. For a full overview of Rust build instructions, see the Readme's and the source. This page will show the specifics needed for cross-compilation.
+
+ LD_LIBRARY_PATH=/mnt/d/Rust/rust-x86/build/x86_64-unknown-linux-gnu/stage2/lib/rustlib/x86_64-unknown-linux-gnu/lib/ I686_UNKNOWN_HAIKU_OPENSSL_LIB_DIR=/mnt/d/Haiku/system-r1beta1-x86/develop/lib/x86 I686_UNKNOWN_HAIKU_OPENSSL_INCLUDE_DIR=/mnt/d/Haiku/system-r1beta1-x86/develop/headers/ X86_64_UNKNOWN_HAIKU_OPENSSL_LIB_DIR=/mnt/d/Haiku/system-r1beta1-x86_64/develop/lib/ X86_64_UNKNOWN_HAIKU_OPENSSL_INCLUDE_DIR=/mnt/d/Haiku/system-r1beta1-x86_64/develop/headers/ ./x.py dist -j4
 
 
