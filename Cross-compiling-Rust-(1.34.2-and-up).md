@@ -206,13 +206,11 @@ linker = "x86_64-unknown-haiku-gcc"
 After all the preparations it is time to build rust. For a full overview of Rust build instructions, see the Readme's and the source. This page will show the specifics needed for cross-compilation.
 
 The customized environment variables needed to build are:
-* `LD_LIBARY_PATH` on my system needs to be able to find certain libraries to run the host rustdoc tool to create documentation. This should be fixed in [1.35.0](https://github.com/rust-lang/rust/pull/58897)
 * `*_OPENSSL_LIB_DIR` needs to point to the location of the openssl libraries within our Haiku build system for each platform.
 * `*_OPENSSL_INCLUDE_DIR` needs to point to the location of the openssl headers within our Haiku build system for each platform.
 
 That makes my invocation for the x.py script look as follows:
 ```bash
-LD_LIBRARY_PATH=/mnt/d/Rust/rust-x86/build/x86_64-unknown-linux-gnu/stage2/lib/ \
 I686_UNKNOWN_HAIKU_OPENSSL_LIB_DIR=/mnt/d/Haiku/system-r1beta1-x86/develop/lib/x86 \
 I686_UNKNOWN_HAIKU_OPENSSL_INCLUDE_DIR=/mnt/d/Haiku/system-r1beta1-x86/develop/headers/ \
 X86_64_UNKNOWN_HAIKU_OPENSSL_LIB_DIR=/mnt/d/Haiku/system-r1beta1-x86_64/develop/lib/ \
