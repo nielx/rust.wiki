@@ -23,21 +23,24 @@ git checkout btrev43136 # I use this revision
 git revert -m 1 35041506a03bcbe38eafdd7cbffba4111c838fdc # revert to binutils 2.16.1. The newer version crashes when linking rust and llvm
 
 
-cd .. #back in the work dir```
+cd .. #back in the work dir
+```
 
 ### Build the cross-compiler and haiku for x86
 ```bash
 mkdir build-r1beta1-x86 && cd build-r1beta1-x86
 ../haiku/configure --build-cross-tools x86_gcc2 ../buildtools --build-cross-tools x86
  jam -q haiku.hpkg haiku_devel.hpkg '<build>package' haiku_x86.hpkg haiku_x86_devel.hpkg
-cd .. #back in the work dir```
+cd .. #back in the work dir
+```
 
 ### Build the cross-compiler and haiku for x86_64
 ```bash
 mkdir build-r1beta1-x86-64 && cd build-r1beta1-x86-64
 ../haiku/configure --build-cross-tools x86_64 ../buildtools
  jam -q haiku.hpkg haiku_devel.hpkg '<build>package'
-cd .. #back in the work dir```
+cd .. #back in the work dir
+```
 
 ### Extract the package tool and install it locally
 We also extract the package tool and place it in the $HOME/bin directory (so it can be found in path) including libraries that depend on it. On my system the search path does not include the place of the executable, so I do need to explicitly call LD_LIBARY_PATH when running package below.
@@ -166,12 +169,14 @@ git checkout rust-haiku-1.30.0 # see other options below
 
 Available tags and branches for this configuration:
 * `rust-haiku-1.34.2`
+* `rust-haiku-1.35.0`
 
 ## Configuration
 Place the following configuration as `config.toml` in the root of the Rust source.
 ```toml
 [llvm]
 targets = "X86"
+experimental-targets = ""
 
 [build]
 host = ["i686-unknown-haiku", "x86_64-unknown-haiku"]
