@@ -170,6 +170,7 @@ git checkout rust-haiku-1.30.0 # see other options below
 Available tags and branches for this configuration:
 * `rust-haiku-1.34.2`
 * `rust-haiku-1.35.0`
+* `rust-haiku-1.36.0`
 
 ## Configuration
 Place the following configuration as `config.toml` in the root of the Rust source.
