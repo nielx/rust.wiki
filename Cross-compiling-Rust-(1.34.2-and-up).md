@@ -171,6 +171,10 @@ Available tags and branches for this configuration:
 * `rust-haiku-1.34.2`
 * `rust-haiku-1.35.0`
 * `rust-haiku-1.36.0`
+* `rust-haiku-1.37.0`
+
+> WARNING: Rust 1.37.0 has a [known issue](https://github.com/rust-lang/rust/issues/62558) where the tools rls, clippy and rustfmt do not cross-compile. You cannot have an extended build (meaning a build that includes tools). In the configuration (below) you need to set `extended` to `false`.
+
 
 ## Configuration
 Place the following configuration as `config.toml` in the root of the Rust source.
