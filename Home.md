@@ -8,3 +8,14 @@ The repository is set up as follows:
 The `haiku-beta` and `haiku-nightly` repositories are not frequently updated, usually once per release cycle.
 
 This wiki contains the steps to cross-compile Rust on Haiku from Linux or any other build platform both the Haiku and Rust build support.
+
+| Tag                 | Build Platform | Notes |
+| ------------------- | -------------- | ----- |
+| `rust-haiku-1.30.0` | R1 Beta 1      | [Build instructions](https://github.com/nielx/rust/wiki/Cross-compiling-Rust-(1.30.0-and-1.31.1)) |
+| `rust-haiku-1.31.1` | R1 Beta 1      | [Build instructions](https://github.com/nielx/rust/wiki/Cross-compiling-Rust-(1.30.0-and-1.31.1)) |
+| `rust-haiku-1.32.0` | R1 Beta 1      | [Build instructions](https://github.com/nielx/rust/wiki/Cross-compiling-Rust-(1.32.0-and-1.33.0)) |
+| `rust-haiku-1.33.0` | R1 Beta 1      | [Build instructions](https://github.com/nielx/rust/wiki/Cross-compiling-Rust-(1.32.0-and-1.33.0)) |
+| `rust-haiku-1.34.2` | R1 Beta 1      | [Build instructions](https://github.com/nielx/rust/wiki/Cross-compiling-Rust-(1.34.2-and-up)) |
+| `rust-haiku-1.35.0` | R1 Beta 1      | [Build instructions](https://github.com/nielx/rust/wiki/Cross-compiling-Rust-(1.34.2-and-up)) |
+| `rust-haiku-1.36.0` | R1 Beta 1      | [Build instructions](https://github.com/nielx/rust/wiki/Cross-compiling-Rust-(1.34.2-and-up)) |
+| `rust-haiku-1.37.0` | R1 Beta 1      | [Build instructions](https://github.com/nielx/rust/wiki/Cross-compiling-Rust-(1.34.2-and-up)). There is a known issue with cross-compiling tools, see [rust-lang/rust#62558](https://github.com/rust-lang/rust/issues/62558) | 
