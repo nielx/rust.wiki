@@ -21,4 +21,6 @@ This wiki contains the steps to cross-compile Rust on Haiku from Linux or any ot
 | `rust-haiku-1.37.0` | R1 Beta 1      | [Build instructions](https://github.com/nielx/rust/wiki/Cross-compiling-Rust-(1.37.0-and-1.38.0)) |
 | `rust-haiku-1.38.0` | R1 Beta 1      | [Build instructions](https://github.com/nielx/rust/wiki/Cross-compiling-Rust-(1.37.0-and-1.38.0)) | 
 | `rust-haiku-1.39.0` | R1 Beta 1      | Due to issue rust-lang#61861 it is not possible to cross-compile the tools | 
-| `rust-haiku-1.40.0` | R1 Beta 1      | [Build instructions](https://github.com/nielx/rust/wiki/Cross-compiling-Rust-(1.37.0-and-up)) | 
+| `rust-haiku-1.40.0` | R1 Beta 1      | [Build instructions](https://github.com/nielx/rust/wiki/Cross-compiling-Rust-(1.40.0-and-up)) | 
+| `rust-haiku-1.41.0` | R1 Beta 1      | [Build instructions](https://github.com/nielx/rust/wiki/Cross-compiling-Rust-(1.40.0-and-up)) | 
+| `rust-haiku-1.42.0` | R1 Beta 1      | [Build instructions](https://github.com/nielx/rust/wiki/Cross-compiling-Rust-(1.40.0-and-up)) | 
