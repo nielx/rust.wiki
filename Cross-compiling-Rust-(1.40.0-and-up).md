@@ -171,6 +171,7 @@ Available tags and branches for this configuration:
 * `rust-haiku-1.40.0`
 * `rust-haiku-1.41.0`
 * `rust-haiku-1.42.0`
+* `rust-haiku-1.43.0`
 
 ## Configuration
 Place the following configuration as `config.toml` in the root of the Rust source.
