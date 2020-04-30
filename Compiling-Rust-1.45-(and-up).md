@@ -28,15 +28,15 @@ cd .. #back in the work dir
 
 ### Build the cross-compiler and haiku for x86
 ```bash
-mkdir build-r1beta1-x86 && cd build-r1beta1-x86
+mkdir build-r1beta2-x86 && cd build-r1beta2-x86
 ../haiku/configure --build-cross-tools x86_gcc2 ../buildtools --build-cross-tools x86
- jam -q haiku.hpkg haiku_devel.hpkg '<build>package' haiku_x86.hpkg haiku_x86_devel.hpkg
+jam -q haiku.hpkg haiku_devel.hpkg '<build>package' haiku_x86.hpkg haiku_x86_devel.hpkg
 cd .. #back in the work dir
 ```
 
 ### Build the cross-compiler and haiku for x86_64
 ```bash
-mkdir build-r1beta2-x86-64 && cd build-r1beta2-x86-64
+mkdir build-r1beta2-x86_64 && cd build-r1beta2-x86_64
 ../haiku/configure --build-cross-tools x86_64 ../buildtools
 jam -q haiku.hpkg haiku_devel.hpkg '<build>package'
 cd .. #back in the work dir
@@ -46,9 +46,12 @@ cd .. #back in the work dir
 We also extract the package tool and place it in the $HOME/bin directory (so it can be found in path) including libraries that depend on it. On my system the search path does not include the place of the executable, so I do need to explicitly call LD_LIBARY_PATH when running package below.
 
 ```bash
-cp build-r1beta1-x86/objects/linux/x86_64/release/tools/package/package ~/bin/
-cp build-r1beta1-x86/objects/linux/lib/* ~/bin
+cp build-r1beta2-x86/objects/linux/x86_64/release/tools/package/package ~/bin/
+cp build-r1beta2-x86/objects/linux/lib/* ~/bin
 ```
+
+> To be honest, I had trouble running the r1beta2 package tool on my system. The package tool complained that `Error: Failed to create attribute "BEOS:TYPE" of file "bin": Unknown error -1` on my WSL-based Ubuntu installation. I had to revert back to the R1 beta 1 package tool.
+
 ### Set up the x86 sysroot
 The compiler finds the Haiku files in the sysroot. The sysroot is hardcoded to be the sysroot directory in the place where the compiled cross-tools can be found. I chose to put the packages in a different location, and link these into the sysroot. This is a stylistic choice: the packages could be unpacked directly under build-r1beta1-x86/cross-tools-x86/sysroot/boot.
 
@@ -56,36 +59,32 @@ We also create links to the gcc x86 (not x86_gcc2!) toolset in ~/bin
 
 ```bash
 # create dirs
-mkdir build-r1beta1-x86/cross-tools-x86/sysroot
-mkdir build-r1beta1-x86/cross-tools-x86/sysroot/boot
-mkdir system-r1beta1-x86
-ln -s `pwd`/system-r1beta1-x86 build-r1beta1-x86/cross-tools-x86/sysroot/boot/system
+mkdir build-r1beta2-x86/cross-tools-x86/sysroot
+mkdir build-r1beta2-x86/cross-tools-x86/sysroot/boot
+mkdir system-r1beta2-x86
+ln -s `pwd`/system-r1beta2-x86 build-r1beta2-x86/cross-tools-x86/sysroot/boot/system
 
 # create links to the compiler
-find `pwd`/build-r1beta1-x86/cross-tools-x86/bin/ -type f -exec ln -s {} ~/bin/ \;
+find `pwd`/build-r1beta2-x86/cross-tools-x86/bin/ -type f -exec ln -s {} ~/bin/ \;
 
 # get additional required packages
-wget https://eu.hpkg.haiku-os.org/haikuports/r1beta1/x86_gcc2/current/packages/openssl_x86-1.0.2q-1-x86_gcc2.hpkg -P system-r1beta1-x86/download
-wget https://eu.hpkg.haiku-os.org/haikuports/r1beta1/x86_gcc2/current/packages/openssl_x86_devel-1.0.2q-1-x86_gcc2.hpkg -P system-r1beta1-x86/download
+wget https://eu.hpkg.haiku-os.org/haikuports/master/x86_gcc2/current/packages/openssl_x86-1.1.1e-1-x86_gcc2.hpkg -P system-r1beta2-x86/download
+wget https://eu.hpkg.haiku-os.org/haikuports/master/x86_gcc2/current/packages/openssl_x86_devel-1.1.1e-1-x86_gcc2.hpkg -P system-r1beta2-x86/download
 
 # extract packages
-LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86/ build-r1beta1-x86/objects/haiku/x86_gcc2/packaging/packages/haiku.hpkg
-LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86/ build-r1beta1-x86/objects/haiku/x86_gcc2/packaging/packages/haiku_devel.hpkg
-LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86/ build-r1beta1-x86/objects/haiku/x86_gcc2/packaging/packages/haiku_x86.hpkg
-LD_LIBRARY_PATH=~/bin find build-r1beta1-x86/download/ -name "*.hpkg" -exec package
-extract -C system-r1beta1-x86/ {} \;
+LD_LIBRARY_PATH=~/bin package extract -C system-r1beta2-x86/ build-r1beta2-x86/objects/haiku/x86_gcc2/packaging/packages/haiku.hpkg
+LD_LIBRARY_PATH=~/bin package extract -C system-r1beta2-x86/ build-r1beta2-x86/objects/haiku/x86_gcc2/packaging/packages/haiku_devel.hpkg
+LD_LIBRARY_PATH=~/bin package extract -C system-r1beta2-x86/ build-r1beta2-x86/objects/haiku/x86_gcc2/packaging/packages/haiku_x86.hpkg
+LD_LIBRARY_PATH=~/bin package extract -C system-r1beta2-x86/ build-r1beta2-x86/objects/haiku/x86_gcc2/packaging/packages/haiku_x86_devel.hpkg
+LD_LIBRARY_PATH=~/bin find build-r1beta2-x86/download/ -name "*.hpkg" -exec package extract -C system-r1beta2-x86/ {} \;
 
 # Fix libgcc_s and other libraries so we can link to it
-cd system-r1beta1-x86/develop/lib/x86
+cd system-r1beta2-x86/develop/lib/x86
 ln -s ../../../lib/x86/libgcc_s.so libgcc_s.so
 ln -s ../../../lib/x86/libgcc_s.so.1 libgcc_s.so.1
 rm libroot.so && ln -s ../../../lib/x86/libroot.so  libroot.so
 rm libbsd.so && ln -s ../../../lib/x86/libbsd.so libbsd.so
 rm libnetwork.so && ln -s ../../../lib/x86/libnetwork.so libnetwork.so
-
-# Fix sysexits.h, comment out line 38 (#ifdef _BSD_SOURCE) and line 121 (#endif)
-cd ../../headers/bsd/
-vi sysexits.h
 
 # return to the start dir
 cd ../../../..
@@ -96,33 +95,29 @@ Like the previous sysroot
 
 ```bash
 # create dirs
-mkdir build-r1beta1-x86_64/cross-tools-x86_64/sysroot
-mkdir build-r1beta1-x86_64/cross-tools-x86_64/sysroot/boot
-mkdir system-r1beta1-x86_64
-ln -s `pwd`/system-r1beta1-x86_64 build-r1beta1-x86_64/cross-tools-x86_64/sysroot/boot/system
+mkdir build-r1beta2-x86_64/cross-tools-x86_64/sysroot
+mkdir build-r1beta2-x86_64/cross-tools-x86_64/sysroot/boot
+mkdir system-r1beta2-x86_64
+ln -s `pwd`/system-r1beta2-x86_64 build-r1beta2-x86_64/cross-tools-x86_64/sysroot/boot/system
 
 # create links to the compiler
-find `pwd`/build-r1beta1-x86_64/cross-tools-x86_64/bin/ -type f -exec ln -s {} ~/bin/ \;
+find `pwd`/build-r1beta2-x86_64/cross-tools-x86_64/bin/ -type f -exec ln -s {} ~/bin/ \;
 
 # get additional required packages
-wget https://eu.hpkg.haiku-os.org/haikuports/r1beta1/x86_64/current/packages/openssl-1.0.2q-1-x86_64.hpkg -P build-r1beta1-x86_64/download/
-wget https://eu.hpkg.haiku-os.org/haikuports/r1beta1/x86_64/current/packages/openssl_devel-1.0.2q-1-x86_64.hpkg -P build-r1beta1-x86_64/download/
+wget https://eu.hpkg.haiku-os.org/haikuports/master/x86_64/current/packages/openssl-1.1.1e-1-x86_64.hpkg -P build-r1beta2-x86_64/download/
+wget https://eu.hpkg.haiku-os.org/haikuports/master/x86_64/current/packages/openssl_devel-1.1.1e-1-x86_64.hpkg -P build-r2beta1-x86_64/download/
 
 # extract packages
-LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86_64/ build-r1beta1-x86_64/objects/haiku/x86_64/packaging/packages/haiku.hpkg
-LD_LIBRARY_PATH=~/bin package extract -C system-r1beta1-x86_64/ build-r1beta1-x86_64/objects/haiku/x86_64/packaging/packages/haiku_devel.hpkg
-LD_LIBRARY_PATH=~/bin find build-r1beta1-x86_64/download/ -name "*.hpkg" -exec package extract -C system-r1beta1-x86_64/ {} \;
+LD_LIBRARY_PATH=~/bin package extract -C system-r1beta2-x86_64/ build-r1beta2-x86_64/objects/haiku/x86_64/packaging/packages/haiku.hpkg
+LD_LIBRARY_PATH=~/bin package extract -C system-r1beta2-x86_64/ build-r1beta2-x86_64/objects/haiku/x86_64/packaging/packages/haiku_devel.hpkg
+LD_LIBRARY_PATH=~/bin find build-r1beta2-x86_64/download/ -name "*.hpkg" -exec package extract -C system-r1beta2-x86_64/ {} \;
 
 # Fix libgcc_s so we can link to it
-cd system-r1beta1-x86_64/develop/lib/
+cd system-r1beta2-x86_64/develop/lib/
 ln -s ../../lib/libgcc_s.so libgcc_s.so
-rm libroot.so && ln -s ../../libroot.so libroot.so
-rm libbsd.so && ln -s ../../libbsd.so libbsd.so
-rm libnetwork.so && ln -s ../../libnetwork.so libnetwork.so
-
-# Fix sysexits.h, comment out line 38 (#ifdef _BSD_SOURCE) and line 121 (#endif)
-cd ../../headers/bsd/
-vi sysexits.h
+rm libroot.so && ln -s ../../lib/libroot.so libroot.so
+rm libbsd.so && ln -s ../../lib/libbsd.so libbsd.so
+rm libnetwork.so && ln -s ../../lib/libnetwork.so libnetwork.so
 
 # return to the start dir
 cd ../../..
@@ -135,6 +130,7 @@ That `~/.cargo/config` will have at least the following line:
 ```toml
 paths = ["/mnt/d/Rust/libz-sys"]
 ```
+
 ### Libz-sys
 There is an issue with linking libz-sys into the cargo binary during the build process. The linker complains about a hidden symbol that is referenced by a DSO (dynamic shared object). I don't know what the issue is, or why this is specifically an issue for Haiku. We solve it by having the build script of libz-sys expose all symbols.
 
@@ -164,14 +160,11 @@ Get the modified Rust repository from github.
 ```bash
 git clone https://github.com/nielx/rust rust-haiku
 cd rust-haiku
-git checkout rust-haiku-1.30.0 # see other options below
+git checkout rust-haiku-1.45.0 # see other options below
 ```
 
 Available tags and branches for this configuration:
-* `rust-haiku-1.40.0`
-* `rust-haiku-1.41.0`
-* `rust-haiku-1.42.0`
-* `rust-haiku-1.43.0`
+* `rust-haiku-1.4x.0`
 
 ## Configuration
 Place the following configuration as `config.toml` in the root of the Rust source.
