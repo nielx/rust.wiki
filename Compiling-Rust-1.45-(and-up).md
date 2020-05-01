@@ -68,6 +68,8 @@ find `pwd`/build-r1beta2-x86/cross-tools-x86/bin/ -type f -exec ln -s {} ~/bin/ 
 # get additional required packages
 wget https://eu.hpkg.haiku-os.org/haikuports/master/x86_gcc2/current/packages/openssl_x86-1.1.1e-1-x86_gcc2.hpkg -P build-r1beta2-x86/download
 wget https://eu.hpkg.haiku-os.org/haikuports/master/x86_gcc2/current/packages/openssl_x86_devel-1.1.1e-1-x86_gcc2.hpkg -P build-r1beta2-x86/download
+wget https://eu.hpkg.haiku-os.org/haikuports/master/x86_gcc2/current/packages/curl_x86-7.69.1-2-x86_gcc2.hpkg -P build-r1beta2-x86/download
+wget https://eu.hpkg.haiku-os.org/haikuports/master/x86_gcc2/current/packages/curl_x86_devel-7.69.1-2-x86_gcc2.hpkg -P build-r1beta2-x86/download
 
 # extract packages
 LD_LIBRARY_PATH=~/bin package extract -C system-r1beta2-x86/ build-r1beta2-x86/objects/haiku/x86_gcc2/packaging/packages/haiku.hpkg
@@ -104,6 +106,8 @@ find `pwd`/build-r1beta2-x86_64/cross-tools-x86_64/bin/ -type f -exec ln -s {} ~
 # get additional required packages
 wget https://eu.hpkg.haiku-os.org/haikuports/master/x86_64/current/packages/openssl-1.1.1e-1-x86_64.hpkg -P build-r1beta2-x86_64/download/
 wget https://eu.hpkg.haiku-os.org/haikuports/master/x86_64/current/packages/openssl_devel-1.1.1e-1-x86_64.hpkg -P build-r1beta2-x86_64/download/
+wget https://eu.hpkg.haiku-os.org/haikuports/master/x86_64/current/packages/curl-7.69.1-2-x86_64.hpkg -P build-r1beta2-x86_64/download/
+wget https://eu.hpkg.haiku-os.org/haikuports/master/x86_64/current/packages/curl_devel-7.69.1-2-x86_64.hpkg -P build-r1beta2-x86_64/download/
 
 # extract packages
 LD_LIBRARY_PATH=~/bin package extract -C system-r1beta2-x86_64/ build-r1beta2-x86_64/objects/haiku/x86_64/packaging/packages/haiku.hpkg
