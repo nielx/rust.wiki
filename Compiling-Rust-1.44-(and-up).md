@@ -1,8 +1,8 @@
-# Cross-compiling Rust for Haiku (DRAFT)
+# Cross-compiling Rust for Haiku
 
 The best (and maybe only) way to compile Rust for Haiku is to cross-compile. This page documents the way to prepare a cross-compilation environment, so that this can be repeated by other users.
 
-> Note: the changes with the [previous build environment](https://github.com/nielx/rust/wiki/MISSING LINK)) is that these instructions set up an environment based on Haiku R1 Beta 2. If you previously compiled for R1 Beta 1, then you may want to remove the symlinks and files in your ~/bin dir.
+> Note: the changes with the [previous build environment](https://github.com/nielx/rust/wiki/Cross-compiling-Rust-(1.40.0-to-1.43.0)) is that these instructions set up an environment based on Haiku R1 Beta 2. If you previously compiled for R1 Beta 1, then you may want to remove the symlinks and files in your ~/bin dir.
 
 ## Setting up the cross-compilation environment
 
