@@ -30,3 +30,4 @@ This wiki contains the steps to cross-compile Rust on Haiku from Linux or any ot
 | `rust-haiku-1.46.0` | R1 Beta 2      | [Build instructions](https://github.com/nielx/rust/wiki/Compiling-Rust-1.44-(and-up)); RLS will not build because it depends on a broken net2| 
 | `rust-haiku-1.47.0` | R1 Beta 2      | [Build instructions](https://github.com/nielx/rust/wiki/Compiling-Rust-1.44-(and-up)); Needs a manually fixed curl-sys to link to system lib | 
 | `rust-haiku-1.48.0` | R1 Beta 2      | [Build instructions](https://github.com/nielx/rust/wiki/Compiling-Rust-1.44-(and-up)); Needs a manually fixed curl-sys to link to system lib | 
+| `rust-haiku-1.49.0` | R1 Beta 2      | [Build instructions](https://github.com/nielx/rust/wiki/Compiling-Rust-1.49-(and-up)); Needs a manually fixed curl-sys to link to system lib | 
