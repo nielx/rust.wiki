@@ -66,7 +66,7 @@ find `pwd`/build-r1beta3-x86/cross-tools-x86/bin/ -type f -exec ln -s {} ~/bin/ 
 
 # get additional required packages
 wget https://eu.hpkg.haiku-os.org/haikuports/r1beta3/x86_gcc2/current/packages/openssl_x86-1.1.1k-1-x86_gcc2.hpkg -P build-r1beta3-x86/download
-wget https://eu.hpkg.haiku-os.org/haikuports/r1beta3/x86_gcc2/current/packages/openssl_devel-1.1.1k-1-x86_gcc2.hpkg -P build-r1beta3-x86/download
+wget https://eu.hpkg.haiku-os.org/haikuports/r1beta3/x86_gcc2/current/packages/openssl_x86_devel-1.1.1k-1-x86_gcc2.hpkg -P build-r1beta3-x86/download
 wget https://eu.hpkg.haiku-os.org/haikuports/r1beta3/x86_gcc2/current/packages/curl_x86-7.76.1-1-x86_gcc2.hpkg -P build-r1beta3-x86/download
 wget https://eu.hpkg.haiku-os.org/haikuports/r1beta3/x86_gcc2/current/packages/curl_x86_devel-7.76.1-1-x86_gcc2.hpkg -P build-r1beta3-x86/download
 wget https://eu.hpkg.haiku-os.org/haikuports/r1beta3/x86_gcc2/current/packages/nghttp2_x86-1.43.0-1-x86_gcc2.hpkg -P build-r1beta3-x86/download
