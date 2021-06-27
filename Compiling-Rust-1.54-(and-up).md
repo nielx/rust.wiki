@@ -188,7 +188,7 @@ That makes my invocation for the x.py script look as follows:
 ```bash
 I686_UNKNOWN_HAIKU_OPENSSL_LIB_DIR=/mnt/d/Haiku/system-r1beta3-x86/develop/lib/x86 \
 I686_UNKNOWN_HAIKU_OPENSSL_INCLUDE_DIR=/mnt/d/Haiku/system-r1beta3-x86/develop/headers/ \
-X86_64_UNKNOWN_HAIKU_OPENSSL_LIB_DIR=/mnt/d/Haiku/system-r1beta2-x86_64/develop/lib/ \
-X86_64_UNKNOWN_HAIKU_OPENSSL_INCLUDE_DIR=/mnt/d/Haiku/system-r1beta2-x86_64/develop/headers/ \
+X86_64_UNKNOWN_HAIKU_OPENSSL_LIB_DIR=/mnt/d/Haiku/system-r1beta3-x86_64/develop/lib/ \
+X86_64_UNKNOWN_HAIKU_OPENSSL_INCLUDE_DIR=/mnt/d/Haiku/system-r1beta3-x86_64/develop/headers/ \
 ./x.py dist
 ```
