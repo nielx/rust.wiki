@@ -127,7 +127,7 @@ cd ../../..
 
 ## Getting the Rust source
 
-Get the modified Rust repository from github. By default this checks out the `haiku-stable` branch, which should contain the latest Rust release with Haiku-specific patches.
+Get the Rust repository from github. Up to Rust 1.55.0, you would always have to use the customized Rust repository. By default this checks out the `haiku-stable` branch, which should contain the latest Rust release with Haiku-specific patches. Since 1.56.0, you can use the vanilla source and check out the version you want to build.
 
 ```bash
 git clone https://github.com/nielx/rust rust-haiku
@@ -158,6 +158,7 @@ prefix = "/boot/system"
 
 [rust]
 channel = "stable"
+lld = true
 rpath = false
 deny-warnings = false
 
