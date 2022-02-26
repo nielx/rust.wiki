@@ -138,6 +138,7 @@ Available tags and branches for this configuration:
 * `rust-haiku-1.54.0`
 * `rust-haiku-1.55.0`
 * `1.56.0`
+* `1.57.0`
 
 ## Configuration
 Place the following configuration as `config.toml` in the root of the Rust source.
