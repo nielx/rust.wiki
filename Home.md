@@ -38,3 +38,4 @@ This wiki contains the steps to cross-compile Rust on Haiku from Linux or any ot
 | `rust-haiku-1.54.0` | R1 Beta 3      | [Build instructions](https://github.com/nielx/rust/wiki/Compiling-Rust-1.54-(and-up)) | 
 | `rust-haiku-1.55.0` | R1 Beta 3      | [Build instructions](https://github.com/nielx/rust/wiki/Compiling-Rust-1.54-(and-up)) | 
 | `1.56.0` | R1 Beta 3      | [Build instructions](https://github.com/nielx/rust/wiki/Compiling-Rust-1.54-(and-up)) | 
+| `1.57.0` | R1 Beta 3      | [Build instructions](https://github.com/nielx/rust/wiki/Compiling-Rust-1.54-(and-up)) | 
