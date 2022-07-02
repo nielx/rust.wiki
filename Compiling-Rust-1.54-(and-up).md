@@ -2,8 +2,8 @@
 
 The best (and maybe only) way to compile Rust for Haiku is to cross-compile. This page documents the way to prepare a cross-compilation environment, so that this can be repeated by other users.
 
-> Note: the changes with the [previous build environment](https://github.com/nielx/rust/wiki/Compiling-Rust-1.49-(and-up)) is:
-> * The cross-compilation environment upgraded to Haiku R1 Beta 3
+> Note: the changes with the [previous build environment](https://github.com/nielx/rust/wiki/Compiling-Rust-1.54-(and-up)) is:
+> * `config.toml` has been updated to not statically link with libstdc++ when building ldd.
 
 ## Setting up the cross-compilation environment
 
@@ -135,10 +135,7 @@ cd rust-haiku
 ```
 
 Available tags and branches for this configuration:
-* `rust-haiku-1.54.0`
-* `rust-haiku-1.55.0`
-* `1.56.0`
-* `1.57.0`
+* `rust-haiku-1.62.0`
 
 ## Configuration
 Place the following configuration as `config.toml` in the root of the Rust source.
@@ -147,6 +144,8 @@ changelog-seen = 2
 
 [llvm]
 targets = "WebAssembly;X86"
+experimental-targets = ""
+static-libstdcpp = false
 
 [build]
 host = ["i686-unknown-haiku", "x86_64-unknown-haiku"]
