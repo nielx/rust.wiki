@@ -7,7 +7,7 @@ The repository is set up as follows:
 
 The `haiku-beta` and `haiku-nightly` repositories are not frequently updated, usually once per release cycle.
 
-This wiki contains the steps to cross-compile Rust on Haiku from Linux or any other build platform both the Haiku and Rust build support.
+The advised method of building Rust on Haiku is by using a cross-compiler. There is a [repository with container build scripts](https://github.com/nielx/rust-haiku-builder) to help automate the process. The wiki still contains instructions on how to set up a cross-compiler for Rust 1.63.0 and before.
 
 | Tag                 | Build Platform | Notes |
 | ------------------- | -------------- | ----- |
@@ -43,3 +43,5 @@ This wiki contains the steps to cross-compile Rust on Haiku from Linux or any ot
 | `1.59.0` | R1 Beta 3      | [Build instructions](https://github.com/nielx/rust/wiki/Compiling-Rust-1.54-(and-up)) | 
 | `1.60.0` | R1 Beta 3      | [Build instructions](https://github.com/nielx/rust/wiki/Compiling-Rust-1.54-(and-up)) | 
 | `rust-haiku-1.62.0` | R1 Beta 3      | [Build instructions](https://github.com/nielx/rust/wiki/Compiling-Rust-1.62-(and-up)) | 
+| `rust-haiku-1.63.0` | R1 Beta 3      | [Build instructions](https://github.com/nielx/rust/wiki/Compiling-Rust-1.62-(and-up)) | 
+| `rust-haiku-1.66.0` | R1 Beta 4      | container build: [x86](https://github.com/nielx/rust-haiku-builder/tree/main/1.66.0/x86) - [x86-64](https://github.com/nielx/rust-haiku-builder/tree/main/1.66.0/x86_64) | 
