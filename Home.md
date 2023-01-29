@@ -45,3 +45,4 @@ The advised method of building Rust on Haiku is by using a cross-compiler. There
 | `rust-haiku-1.62.0` | R1 Beta 3      | [Build instructions](https://github.com/nielx/rust/wiki/Compiling-Rust-1.62-(and-up)) | 
 | `rust-haiku-1.63.0` | R1 Beta 3      | [Build instructions](https://github.com/nielx/rust/wiki/Compiling-Rust-1.62-(and-up)) | 
 | `rust-haiku-1.66.0` | R1 Beta 4      | container build: [x86](https://github.com/nielx/rust-haiku-builder/tree/main/1.66.0/x86) - [x86-64](https://github.com/nielx/rust-haiku-builder/tree/main/1.66.0/x86_64) | 
+| `rust-haiku-1.67.0` | R1 Beta 4      | container build: [x86](https://github.com/nielx/rust-haiku-builder/tree/main/1.67.0/x86) - [x86-64](https://github.com/nielx/rust-haiku-builder/tree/main/1.67.0/x86_64) | 
